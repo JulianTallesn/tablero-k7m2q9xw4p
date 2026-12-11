@@ -92,9 +92,9 @@ footer{display:flex;justify-content:space-between;align-items:center;color:#9DB1
 /* ============ DATOS (los escribe scripts/tablero_mantenimiento.py) ============ */
 var SEGUNDOS = 20;
 var DEMO_INICIAL = false;
-var GENERADO = "10/12/2026 14:00";
+var GENERADO = "11/12/2026 09:38";
 var PIE = "fuera de servicio, motivos y OT: Bilderit · disponibilidad Ene–Sep: informe de gestión";
-var NOTA_DISP = "La línea blanca marca la meta. Calculado desde Bilderit: Dic (2 días).";
+var NOTA_DISP = "La línea blanca marca la meta. Calculado desde Bilderit: Dic (3 días).";
 var SUCURSALES = ["San Nicolás", "Pergamino", "Zárate", "Acindar"];
 var FUERA = [
  {
@@ -104,7 +104,34 @@ var FUERA = [
   "sucursal": "Zárate",
   "desde": "2026-12-07",
   "motivo": "SE ROMPIO BOMBA DE ALTA PRESION",
-  "ot": null
+  "ot": {
+   "num": "3742",
+   "estado": "Ejecutada"
+  }
+ },
+ {
+  "interno": "501",
+  "tipo": "Otro",
+  "modelo": "Volkswagen Constellation",
+  "sucursal": "Pergamino",
+  "desde": "2026-11-08",
+  "motivo": "PULMON PINCHADO",
+  "ot": {
+   "num": "3694",
+   "estado": "Ejecutada"
+  }
+ },
+ {
+  "interno": "504",
+  "tipo": "Otro",
+  "modelo": "Volkswagen Constellation",
+  "sucursal": "Pergamino",
+  "desde": "2026-11-01",
+  "motivo": "NO FUNCIONA LA LUZ Y NO ACTIVA LA TOMA DE FUERZA",
+  "ot": {
+   "num": "3692",
+   "estado": "Ejecutada"
+  }
  }
 ];
 var FUERA_DEMO = [];
@@ -161,7 +188,7 @@ var FLOTAS = [
    95,
    null,
    null,
-   100.0
+   86.7
   ]
  },
  {
@@ -179,7 +206,7 @@ var FLOTAS = [
    95,
    null,
    null,
-   91.7
+   94.4
   ]
  },
  {
@@ -197,7 +224,7 @@ var FLOTAS = [
    100,
    null,
    null,
-   95.0
+   93.3
   ]
  }
 ];
