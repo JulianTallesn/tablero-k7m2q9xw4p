@@ -92,11 +92,20 @@ footer{display:flex;justify-content:space-between;align-items:center;color:#9DB1
 /* ============ DATOS (los escribe scripts/tablero_mantenimiento.py) ============ */
 var SEGUNDOS = 20;
 var DEMO_INICIAL = false;
-var GENERADO = "11/12/2026 09:38";
+var GENERADO = "11/12/2026 14:01";
 var PIE = "fuera de servicio, motivos y OT: Bilderit · disponibilidad Ene–Sep: informe de gestión";
 var NOTA_DISP = "La línea blanca marca la meta. Calculado desde Bilderit: Dic (3 días).";
 var SUCURSALES = ["San Nicolás", "Pergamino", "Zárate", "Acindar"];
 var FUERA = [
+ {
+  "interno": "0101",
+  "tipo": "Otro",
+  "modelo": "MASSEY FERGUSON 2640",
+  "sucursal": "Pergamino",
+  "desde": "2026-11-24",
+  "motivo": "ROMPIO BOLILLERO DE LA CAJA Y LA PALANCA DE CAMBIO",
+  "ot": null
+ },
  {
   "interno": "407",
   "tipo": "Otro",
@@ -132,6 +141,27 @@ var FUERA = [
    "num": "3692",
    "estado": "Ejecutada"
   }
+ },
+ {
+  "interno": "506",
+  "tipo": "C/ caja volcadora - 4x2",
+  "modelo": "Iveco Trakker",
+  "sucursal": "Pergamino",
+  "desde": "2026-11-17",
+  "motivo": "FUERA DE SERVICIO - REPARACION DE ELASTICOS EN - TALLERES MADRID",
+  "ot": {
+   "num": "3793",
+   "estado": "Ejecutada"
+  }
+ },
+ {
+  "interno": "52",
+  "tipo": "Excavadora",
+  "modelo": "Volvo DL210",
+  "sucursal": "Pergamino",
+  "desde": "2026-12-03",
+  "motivo": "RODILLOS DE LA ORUGA EN TONERO Y SENSOR DE SATURACION DEL FILTRO DE AIRE (FUERA DE SERVICIO)",
+  "ot": null
  }
 ];
 var FUERA_DEMO = [];
@@ -206,7 +236,7 @@ var FLOTAS = [
    95,
    null,
    null,
-   94.4
+   83.3
   ]
  },
  {
