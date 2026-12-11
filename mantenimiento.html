@@ -49,6 +49,8 @@ h2 span{font-family:Calibri,Arial,sans-serif;font-size:2.3vh;color:#9DB1D6;font-
 .tag.ot{background:#1d5e3a}
 .tag.sinot{background:#8a6d12;color:#fff}
 .tag.rev{background:#1F6FEB;margin-left:.6vw}
+.tag.trab{background:#FFC93C;color:#1B2A41}
+.u .sub i{font-style:normal;color:#FFC93C}
 .u .tags{display:flex;flex-wrap:wrap;gap:.6vh .6vw;margin-top:.9vh}.u .tags .tag{margin:0}
 .u.alarma{border-color:#E5484D;animation:marco 1.2s ease-in-out infinite}
 .u.alarma .dias{background:#E5484D;animation:parpadeo 1.1s ease-in-out infinite}
@@ -92,9 +94,9 @@ footer{display:flex;justify-content:space-between;align-items:center;color:#9DB1
 /* ============ DATOS (los escribe scripts/tablero_mantenimiento.py) ============ */
 var SEGUNDOS = 20;
 var DEMO_INICIAL = false;
-var GENERADO = "11/12/2026 14:01";
-var PIE = "fuera de servicio, motivos y OT: Bilderit · disponibilidad Ene–Sep: informe de gestión";
-var NOTA_DISP = "La línea blanca marca la meta. Calculado desde Bilderit: Dic (3 días).";
+var GENERADO = "11/12/2026 14:38";
+var PIE = "fuera de servicio: partes diarios y novedades de Bilderit · disponibilidad Ene–Sep: informe de gestión, desde Oct: partes diarios";
+var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (11 días).";
 var SUCURSALES = ["San Nicolás", "Pergamino", "Zárate", "Acindar"];
 var FUERA = [
  {
@@ -104,7 +106,9 @@ var FUERA = [
   "sucursal": "Pergamino",
   "desde": "2026-11-24",
   "motivo": "ROMPIO BOLILLERO DE LA CAJA Y LA PALANCA DE CAMBIO",
-  "ot": null
+  "ot": null,
+  "fuente": "novedad",
+  "trabajo": ""
  },
  {
   "interno": "407",
@@ -116,7 +120,9 @@ var FUERA = [
   "ot": {
    "num": "3742",
    "estado": "Ejecutada"
-  }
+  },
+  "fuente": "parte",
+  "trabajo": ""
  },
  {
   "interno": "501",
@@ -126,21 +132,11 @@ var FUERA = [
   "desde": "2026-11-08",
   "motivo": "PULMON PINCHADO",
   "ot": {
-   "num": "3694",
+   "num": "3780",
    "estado": "Ejecutada"
-  }
- },
- {
-  "interno": "504",
-  "tipo": "Otro",
-  "modelo": "Volkswagen Constellation",
-  "sucursal": "Pergamino",
-  "desde": "2026-11-01",
-  "motivo": "NO FUNCIONA LA LUZ Y NO ACTIVA LA TOMA DE FUERZA",
-  "ot": {
-   "num": "3692",
-   "estado": "Ejecutada"
-  }
+  },
+  "fuente": "parte",
+  "trabajo": "381 hs"
  },
  {
   "interno": "506",
@@ -152,7 +148,9 @@ var FUERA = [
   "ot": {
    "num": "3793",
    "estado": "Ejecutada"
-  }
+  },
+  "fuente": "parte",
+  "trabajo": ""
  },
  {
   "interno": "52",
@@ -161,7 +159,9 @@ var FUERA = [
   "sucursal": "Pergamino",
   "desde": "2026-12-03",
   "motivo": "RODILLOS DE LA ORUGA EN TONERO Y SENSOR DE SATURACION DEL FILTRO DE AIRE (FUERA DE SERVICIO)",
-  "ot": null
+  "ot": null,
+  "fuente": "parte",
+  "trabajo": ""
  }
 ];
 var FUERA_DEMO = [];
@@ -180,8 +180,8 @@ var FLOTAS = [
    97.8,
    96.1,
    95,
-   null,
-   null,
+   97.6,
+   100.0,
    100.0
   ]
  },
@@ -198,8 +198,8 @@ var FLOTAS = [
    85.2,
    83.9,
    98,
-   null,
-   null,
+   93.5,
+   100.0,
    100.0
   ]
  },
@@ -216,9 +216,9 @@ var FLOTAS = [
    98.9,
    100,
    95,
-   null,
-   null,
-   86.7
+   100.0,
+   64.7,
+   61.8
   ]
  },
  {
@@ -234,9 +234,9 @@ var FLOTAS = [
    99.4,
    91.4,
    95,
-   null,
-   null,
-   83.3
+   96.8,
+   75.0,
+   56.1
   ]
  },
  {
@@ -252,9 +252,9 @@ var FLOTAS = [
    97.6,
    96,
    100,
-   null,
-   null,
-   93.3
+   99.3,
+   100.0,
+   94.9
   ]
  }
 ];
@@ -288,18 +288,19 @@ function pantallaFuera(demo){
   }
   h+='</div>';
   h+='<div class="aviso'+(alarmas?' on':'')+'">'+CAMPANA+'ATENCIÓN: '+alarmas+(alarmas===1?' unidad lleva':' unidades llevan')+' más de 2 días fuera de servicio</div>';
-  var rev=0;for(i=0;i<L.length;i++){if(L[i].u.ot&&L[i].u.ot.estado==='Ejecutada')rev++;}
-  if(rev){h+='<div class="revisar">'+rev+(rev===1?' unidad figura':' unidades figuran')+' fuera de servicio con la OT ya ejecutada: revisar en Bilderit si '+(rev===1?'volvió':'volvieron')+' a servicio</div>';}
+  var rev=0;for(i=0;i<L.length;i++){if((L[i].u.ot&&L[i].u.ot.estado==='Ejecutada')||L[i].u.trabajo)rev++;}
+  if(rev){h+='<div class="revisar">'+rev+(rev===1?' unidad figura':' unidades figuran')+' fuera de servicio pero con la OT ejecutada o con horas/km cargados después de la parada: revisar en Bilderit si '+(rev===1?'volvió':'volvieron')+' a servicio</div>';}
   if(!total){h+='<div class="vacio-ok">✔ Todas las unidades están operativas</div></div>';return h;}
   h+='<div class="lista">';
   for(i=0;i<L.length;i++){
     var x=L[i], u=x.u, al=x.dias>2;
     h+='<div class="u'+(al?' alarma':'')+'"><div class="dias"><b>'+x.dias+'</b><small>'+(x.dias===1?'día':'días')+'</small></div><div class="cuerpo">'
       +'<div class="num">'+(al?CAMPANA:'')+esc(u.interno)+'<span>'+esc(u.tipo)+' · '+esc(u.modelo)+'</span></div>'
-      +'<div class="sub">'+esc(u.sucursal)+' · fuera de servicio desde el '+fmt(x.d)+'</div>'
+      +'<div class="sub">'+esc(u.sucursal)+' · fuera de servicio desde el '+fmt(x.d)+(u.fuente==='novedad'?' <i>(según novedad: sin parte diario de fuera de servicio)</i>':'')+'</div>'
       +(u.motivo?'<div class="mot">'+esc(u.motivo)+'</div>':'<div class="mot vacio">Motivo sin registrar</div>')
       +'<div class="tags">'+(u.ot?'<span class="tag ot">OT #'+esc(u.ot.num)+' · '+esc(u.ot.estado)+'</span>':'<span class="tag sinot">SIN ORDEN DE TRABAJO</span>')
-      +(u.ot&&u.ot.estado==='Ejecutada'?'<span class="tag rev">OT EJECUTADA · REVISAR SI VOLVIÓ A SERVICIO</span>':'')+'</div>'
+      +(u.ot&&u.ot.estado==='Ejecutada'?'<span class="tag rev">OT EJECUTADA · REVISAR SI VOLVIÓ A SERVICIO</span>':'')
+      +(u.trabajo?'<span class="tag trab">TRABAJÓ DESPUÉS DE LA PARADA (+'+esc(u.trabajo)+') · ACTUALIZAR ESTADO</span>':'')+'</div>'
       +'</div></div>';
   }
   h+='</div></div>';
