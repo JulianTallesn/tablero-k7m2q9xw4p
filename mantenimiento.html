@@ -94,9 +94,9 @@ footer{display:flex;justify-content:space-between;align-items:center;color:#9DB1
 /* ============ DATOS (los escribe scripts/tablero_mantenimiento.py) ============ */
 var SEGUNDOS = 20;
 var DEMO_INICIAL = false;
-var GENERADO = "11/12/2026 14:38";
+var GENERADO = "14/12/2026 10:05";
 var PIE = "fuera de servicio: partes diarios y novedades de Bilderit · disponibilidad Ene–Sep: informe de gestión, desde Oct: partes diarios";
-var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (11 días).";
+var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (14 días).";
 var SUCURSALES = ["San Nicolás", "Pergamino", "Zárate", "Acindar"];
 var FUERA = [
  {
@@ -111,16 +111,24 @@ var FUERA = [
   "trabajo": ""
  },
  {
-  "interno": "407",
+  "interno": "16",
+  "tipo": "Excavadora",
+  "modelo": "Sinoway SWE210LC",
+  "sucursal": "San Nicolás",
+  "desde": "2026-12-14",
+  "motivo": "rodillo superior de oruga roto se saca e envía a bate para su reparación",
+  "ot": null,
+  "fuente": "parte",
+  "trabajo": ""
+ },
+ {
+  "interno": "403",
   "tipo": "Otro",
   "modelo": "Iveco Tector",
   "sucursal": "Zárate",
-  "desde": "2026-12-07",
-  "motivo": "SE ROMPIO BOMBA DE ALTA PRESION",
-  "ot": {
-   "num": "3742",
-   "estado": "Ejecutada"
-  },
+  "desde": "2026-12-13",
+  "motivo": "se rompio la bomba de alta presion de combustible",
+  "ot": null,
   "fuente": "parte",
   "trabajo": ""
  },
@@ -200,7 +208,7 @@ var FLOTAS = [
    98,
    93.5,
    100.0,
-   100.0
+   98.2
   ]
  },
  {
@@ -218,7 +226,7 @@ var FLOTAS = [
    95,
    100.0,
    64.7,
-   61.8
+   65.7
   ]
  },
  {
@@ -236,7 +244,7 @@ var FLOTAS = [
    95,
    96.8,
    75.0,
-   56.1
+   58.3
   ]
  },
  {
@@ -254,7 +262,7 @@ var FLOTAS = [
    100,
    99.3,
    100.0,
-   94.9
+   95.2
   ]
  }
 ];
