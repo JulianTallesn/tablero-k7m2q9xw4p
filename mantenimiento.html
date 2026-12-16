@@ -96,9 +96,9 @@ footer{display:flex;justify-content:space-between;align-items:center;color:#9DB1
 /* ============ DATOS (los escribe scripts/tablero_mantenimiento.py) ============ */
 var SEGUNDOS = 20;
 var DEMO_INICIAL = false;
-var GENERADO = "15/12/2026 14:01";
+var GENERADO = "16/12/2026 11:26";
 var PIE = "fuera de servicio: partes diarios y novedades de Bilderit · disponibilidad Ene–Sep: informe de gestión, desde Oct: partes diarios";
-var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (15 días).";
+var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (16 días).";
 var SUCURSALES = ["San Nicolás", "Pergamino", "Zárate", "Acindar"];
 var FUERA = [
  {
@@ -108,7 +108,10 @@ var FUERA = [
   "sucursal": "Pergamino",
   "desde": "2026-11-24",
   "motivo": "ROMPIO BOLILLERO DE LA CAJA Y LA PALANCA DE CAMBIO",
-  "ot": null,
+  "ot": {
+   "num": "3882",
+   "estado": "Ejecutada"
+  },
   "fuente": "novedad",
   "trabajo": ""
  },
@@ -135,12 +138,37 @@ var FUERA = [
   "trabajo": ""
  },
  {
+  "interno": "506",
+  "tipo": "C/ caja volcadora - 4x2",
+  "modelo": "Iveco Trakker",
+  "sucursal": "Pergamino",
+  "desde": "2026-11-17",
+  "motivo": "FUERA DE SERVICIO - REPARACION DE ELASTICOS EN - TALLERES MADRID",
+  "ot": {
+   "num": "3793",
+   "estado": "Ejecutada"
+  },
+  "fuente": "parte",
+  "trabajo": "58 hs"
+ },
+ {
   "interno": "52",
   "tipo": "Excavadora",
   "modelo": "Volvo DL210",
   "sucursal": "Pergamino",
   "desde": "2026-12-03",
   "motivo": "RODILLOS DE LA ORUGA EN TONERO Y SENSOR DE SATURACION DEL FILTRO DE AIRE (FUERA DE SERVICIO)",
+  "ot": null,
+  "fuente": "parte",
+  "trabajo": ""
+ },
+ {
+  "interno": "69",
+  "tipo": "C/ plato",
+  "modelo": "Mercedez Benz Atego 1729",
+  "sucursal": "San Nicolás",
+  "desde": "2026-12-16",
+  "motivo": "PROBLEMAS CON LA CAJA DE CAMBIOS, NO PASA DE 6TA Y SALTAN DEMAS MARCHAS",
   "ot": null,
   "fuente": "parte",
   "trabajo": ""
@@ -193,7 +221,7 @@ var FLOTAS = [
    98,
    93.5,
    100.0,
-   96.7
+   95.3
   ]
  },
  {
@@ -211,7 +239,7 @@ var FLOTAS = [
    95,
    100.0,
    64.7,
-   68.0
+   70.0
   ]
  },
  {
@@ -229,7 +257,7 @@ var FLOTAS = [
    95,
    96.8,
    75.0,
-   60.0
+   59.4
   ]
  },
  {
@@ -247,7 +275,7 @@ var FLOTAS = [
    100,
    99.3,
    100.0,
-   94.8
+   94.4
   ]
  }
 ];
