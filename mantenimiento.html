@@ -96,11 +96,33 @@ footer{display:flex;justify-content:space-between;align-items:center;color:#9DB1
 /* ============ DATOS (los escribe scripts/tablero_mantenimiento.py) ============ */
 var SEGUNDOS = 20;
 var DEMO_INICIAL = false;
-var GENERADO = "19/12/2026 14:02";
+var GENERADO = "21/12/2026 09:22";
 var PIE = "fuera de servicio: partes diarios y novedades de Bilderit · disponibilidad Ene–Sep: informe de gestión, desde Oct: partes diarios";
-var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (19 días).";
+var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (21 días).";
 var SUCURSALES = ["San Nicolás", "Pergamino", "Zárate", "Acindar"];
 var FUERA = [
+ {
+  "interno": "16",
+  "tipo": "Excavadora",
+  "modelo": "Sinoway SWE210LC",
+  "sucursal": "San Nicolás",
+  "desde": "2026-12-14",
+  "motivo": "rodillo superior de oruga roto se saca e envía a bate para su reparación",
+  "ot": null,
+  "fuente": "parte",
+  "trabajo": ""
+ },
+ {
+  "interno": "28",
+  "tipo": "C/ plato",
+  "modelo": "Iveco Tector",
+  "sucursal": "Acindar",
+  "desde": "2026-12-21",
+  "motivo": "ROTURA DE EMBRAGUE -",
+  "ot": null,
+  "fuente": "parte",
+  "trabajo": ""
+ },
  {
   "interno": "403",
   "tipo": "Otro",
@@ -171,7 +193,7 @@ var FLOTAS = [
    98,
    93.5,
    100.0,
-   92.1
+   90.5
   ]
  },
  {
@@ -189,7 +211,7 @@ var FLOTAS = [
    95,
    100.0,
    64.7,
-   74.7
+   77.1
   ]
  },
  {
@@ -207,7 +229,7 @@ var FLOTAS = [
    95,
    96.8,
    75.0,
-   64.0
+   67.5
   ]
  },
  {
@@ -225,7 +247,7 @@ var FLOTAS = [
    100,
    99.3,
    100.0,
-   93.6
+   93.1
   ]
  }
 ];
