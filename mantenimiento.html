@@ -96,9 +96,9 @@ footer{display:flex;justify-content:space-between;align-items:center;color:#9DB1
 /* ============ DATOS (los escribe scripts/tablero_mantenimiento.py) ============ */
 var SEGUNDOS = 20;
 var DEMO_INICIAL = false;
-var GENERADO = "22/12/2026 14:02";
+var GENERADO = "23/12/2026 10:39";
 var PIE = "fuera de servicio: partes diarios y novedades de Bilderit · disponibilidad Ene–Sep: informe de gestión, desde Oct: partes diarios";
-var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (22 días).";
+var NOTA_DISP = "La línea blanca marca la meta. Calculado con los partes diarios de Bilderit: Oct (31 días), Nov (30 días), Dic (23 días).";
 var SUCURSALES = ["San Nicolás", "Pergamino", "Zárate", "Acindar"];
 var FUERA = [
  {
@@ -119,6 +119,17 @@ var FUERA = [
   "sucursal": "Acindar",
   "desde": "2026-12-21",
   "motivo": "ROTURA DE EMBRAGUE -",
+  "ot": null,
+  "fuente": "parte",
+  "trabajo": ""
+ },
+ {
+  "interno": "301",
+  "tipo": "Otro",
+  "modelo": "Iveco Daily",
+  "sucursal": "San Nicolás",
+  "desde": "2026-12-16",
+  "motivo": "falta bulbo de aceite y copia de llave",
   "ot": null,
   "fuente": "parte",
   "trabajo": ""
@@ -204,7 +215,7 @@ var FLOTAS = [
    98,
    94.4,
    100.0,
-   89.8
+   89.1
   ]
  },
  {
@@ -240,7 +251,7 @@ var FLOTAS = [
    95,
    98.9,
    90.0,
-   86.4
+   87.0
   ]
  },
  {
@@ -258,7 +269,7 @@ var FLOTAS = [
    100,
    99.6,
    100.0,
-   95.5
+   95.2
   ]
  }
 ];
